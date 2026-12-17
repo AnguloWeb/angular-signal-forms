@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "outDir": "../../out-tsc/forms", "types": [] },
+  "files": ["src/main.ts", "src/main.reactivo.ts", "src/main.grande-signal.ts", "src/main.grande-reactivo.ts", "src/main.grande-reactivo-onpush.ts"],
+  "include": ["src/app/**/*.ts"]
+}

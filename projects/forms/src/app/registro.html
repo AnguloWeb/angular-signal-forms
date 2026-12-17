@@ -1,0 +1,114 @@
+<form [formRoot]="form" class="registro">
+  <h1>Crear cuenta</h1>
+
+  <label>
+    Nombre
+    <input [formField]="form.nombre" data-qa="nombre" />
+  </label>
+  <app-errores [campo]="form.nombre" />
+
+  <label>
+    Correo
+    <input type="email" [formField]="form.correo" data-qa="correo" />
+  </label>
+  <app-errores [campo]="form.correo" />
+
+  <label>
+    Usuario
+    <input [formField]="form.usuario" data-qa="usuario" />
+    @if (form.usuario().pending()) {
+      <small class="pendiente" data-qa="comprobando">Comprobando…</small>
+    }
+  </label>
+  <app-errores [campo]="form.usuario" />
+
+  <div class="par">
+    <label>
+      Clave
+      <input type="password" [formField]="form.clave" data-qa="clave" />
+    </label>
+    <label>
+      Confirmar clave
+      <input
+        type="password"
+        [formField]="form.confirmacion"
+        data-qa="confirmacion"
+      />
+    </label>
+  </div>
+  <app-errores [campo]="form.clave" />
+  <app-errores [campo]="form.confirmacion" />
+
+  <fieldset class="tipo">
+    <legend>Tipo de cuenta</legend>
+    <label>
+      <input type="radio" value="persona" [formField]="form.tipo" />
+      Persona
+    </label>
+    <label>
+      <input
+        type="radio"
+        value="empresa"
+        [formField]="form.tipo"
+        data-qa="empresa-radio"
+      />
+      Empresa
+    </label>
+  </fieldset>
+
+  <fieldset class="empresa">
+    <legend>Empresa</legend>
+    <label>
+      Nombre de la empresa
+      <input [formField]="form.empresa.nombre" data-qa="empresa" />
+    </label>
+    <app-errores [campo]="form.empresa.nombre" />
+    <div class="par">
+      <label>
+        NIT
+        <input [formField]="form.empresa.nit" data-qa="nit" />
+      </label>
+      <label>
+        Teléfono de contacto
+        <input [formField]="form.empresa.telefono" data-qa="telefono" />
+      </label>
+    </div>
+    <app-errores [campo]="form.empresa.nit" />
+    <app-errores [campo]="form.empresa.telefono" />
+  </fieldset>
+
+  <fieldset class="telefonos">
+    <legend>Teléfonos</legend>
+    @for (tel of form.telefonos; track tel; let i = $index) {
+      <div class="fila">
+        <input
+          type="tel"
+          [formField]="tel.numero"
+          [attr.data-qa]="'tel-' + i"
+        />
+        <button type="button" class="quitar" (click)="quitarTelefono(i)">
+          Quitar
+        </button>
+      </div>
+      <app-errores [campo]="tel.numero" />
+    }
+    <button type="button" class="agregar" (click)="agregarTelefono()">
+      Agregar teléfono
+    </button>
+    <app-errores [campo]="form.telefonos" />
+  </fieldset>
+
+  <label class="terminos">
+    <input type="checkbox" [formField]="form.terminos" data-qa="terminos" />
+    Acepto los términos
+  </label>
+  <app-errores [campo]="form.terminos" />
+
+  <button
+    type="submit"
+    [disabled]="form().invalid() || form().submitting()"
+    data-qa="enviar"
+  >
+    {{ form().submitting() ? 'Creando cuenta…' : 'Crear cuenta' }}
+  </button>
+</form>

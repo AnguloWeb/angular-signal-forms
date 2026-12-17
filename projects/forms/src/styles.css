@@ -1,0 +1,32 @@
+html, body { margin: 0; background: #0d0f13; color: #ece7db; font: 15px/1.4 system-ui, sans-serif; }
+.encabezado { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto; padding: 18px 20px; }
+.encabezado strong { font-size: 20px; }
+.encabezado nav { display: flex; gap: 20px; color: #9a968c; }
+main { display: grid; grid-template-columns: 1fr 280px; gap: 32px; max-width: 1000px; margin: 0 auto; padding: 0 20px 48px; align-items: start; }
+.registro { display: grid; gap: 6px; background: #15181e; border-radius: 12px; padding: 24px 28px; }
+.registro h1 { margin: 0 0 8px; font-size: 24px; font-weight: 600; }
+label { display: grid; gap: 4px; color: #b9b5ab; font-size: 13px; margin-top: 6px; }
+input:not([type=radio]):not([type=checkbox]) { background: #0d0f13; color: #ece7db; border: 1px solid #2a2f38; border-radius: 8px; padding: 9px 11px; font: inherit; }
+input:disabled { opacity: 0.45; }
+input.ng-touched.ng-invalid, input[aria-invalid=true] { border-color: #e2858f; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+fieldset { border: 1px solid #22262e; border-radius: 10px; padding: 8px 14px 12px; margin: 8px 0 0; }
+legend { color: #9a968c; font-size: 13px; padding: 0 6px; }
+.tipo { display: flex; gap: 24px; }
+.tipo label, .terminos { display: flex; align-items: center; gap: 8px; color: #ece7db; font-size: 14px; }
+.fila { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }
+small.error { color: #e2858f; font-size: 12px; }
+small.pendiente { color: #9a968c; font-size: 12px; }
+button { background: #e23c52; color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 600; margin-top: 12px; }
+button:disabled { opacity: 0.4; }
+button.quitar, button.agregar { background: #22262e; color: #ece7db; font-weight: 500; margin-top: 0; padding: 8px 12px; }
+button.agregar { justify-self: start; margin-top: 8px; }
+.ayuda { display: block; background: #15181e; border-radius: 12px; padding: 18px 20px; color: #b9b5ab; }
+.ayuda h2 { margin: 0 0 8px; font-size: 16px; color: #ece7db; }
+.ayuda ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.plan { display: grid; gap: 10px; max-width: 1100px; margin: 0 auto; padding: 20px; }
+.plan .cabeza { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.plan input:not([type=checkbox]), .plan select { padding: 6px 8px; min-width: 0; }
+.seccion { display: grid; gap: 6px; background: #15181e; border-radius: 10px; padding: 12px; }
+.tarea { display: grid; gap: 4px; padding-left: 16px; border-left: 2px solid #22262e; }
+.subtarea { display: flex; gap: 6px; padding-left: 16px; flex-wrap: wrap; }

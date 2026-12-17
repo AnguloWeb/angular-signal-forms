@@ -1,0 +1,116 @@
+<form [formGroup]="form" (ngSubmit)="enviar()" class="registro">
+  <h1>Crear cuenta</h1>
+
+  <label>
+    Nombre
+    <input formControlName="nombre" data-qa="nombre" />
+  </label>
+  <app-errores [control]="form.controls.nombre" />
+
+  <label>
+    Correo
+    <input type="email" formControlName="correo" data-qa="correo" />
+  </label>
+  <app-errores [control]="form.controls.correo" />
+
+  <label>
+    Usuario
+    <input formControlName="usuario" data-qa="usuario" />
+    @if (form.controls.usuario.pending) {
+      <small class="pendiente" data-qa="comprobando">Comprobando…</small>
+    }
+  </label>
+  <app-errores [control]="form.controls.usuario" />
+
+  <div class="par">
+    <label>
+      Clave
+      <input type="password" formControlName="clave" data-qa="clave" />
+    </label>
+    <label>
+      Confirmar clave
+      <input
+        type="password"
+        formControlName="confirmacion"
+        data-qa="confirmacion"
+      />
+    </label>
+  </div>
+  <app-errores [control]="form.controls.clave" />
+  @if (form.controls.confirmacion.touched && form.hasError('distinta')) {
+    <small class="error">Las claves no coinciden</small>
+  }
+
+  <fieldset class="tipo">
+    <legend>Tipo de cuenta</legend>
+    <label>
+      <input type="radio" value="persona" formControlName="tipo" />
+      Persona
+    </label>
+    <label>
+      <input
+        type="radio"
+        value="empresa"
+        formControlName="tipo"
+        data-qa="empresa-radio"
+      />
+      Empresa
+    </label>
+  </fieldset>
+
+  <fieldset class="empresa" formGroupName="empresa">
+    <legend>Empresa</legend>
+    <label>
+      Nombre de la empresa
+      <input formControlName="nombre" data-qa="empresa" />
+    </label>
+    <app-errores [control]="form.controls.empresa.controls.nombre" />
+    <div class="par">
+      <label>
+        NIT
+        <input formControlName="nit" data-qa="nit" />
+      </label>
+      <label>
+        Teléfono de contacto
+        <input formControlName="telefono" />
+      </label>
+    </div>
+    <app-errores [control]="form.controls.empresa.controls.nit" />
+    <app-errores [control]="form.controls.empresa.controls.telefono" />
+  </fieldset>
+
+  <fieldset class="telefonos" formArrayName="telefonos">
+    <legend>Teléfonos</legend>
+    @for (
+      tel of form.controls.telefonos.controls;
+      track tel;
+      let i = $index
+    ) {
+      <div class="fila">
+        <input type="tel" [formControlName]="i" />
+        <button type="button" class="quitar" (click)="quitarTelefono(i)">
+          Quitar
+        </button>
+      </div>
+      <app-errores [control]="tel" />
+    }
+    <button type="button" class="agregar" (click)="agregarTelefono()">
+      Agregar teléfono
+    </button>
+    <app-errores [control]="form.controls.telefonos" />
+  </fieldset>
+
+  <label class="terminos">
+    <input type="checkbox" formControlName="terminos" />
+    Acepto los términos
+  </label>
+  <app-errores [control]="form.controls.terminos" />
+
+  <button
+    type="submit"
+    [disabled]="form.invalid || enviando"
+    data-qa="enviar"
+  >
+    {{ enviando ? 'Creando cuenta…' : 'Crear cuenta' }}
+  </button>
+</form>
